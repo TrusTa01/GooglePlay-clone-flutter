@@ -4,7 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:google_play/providers/tabs_provider.dart';
 import 'package:google_play/widgets/widgets.dart';
 
-class TabbedAppBar extends StatefulWidget implements PreferredSizeWidget {
+interface class TabbedAppBar extends StatefulWidget
+    implements PreferredSizeWidget {
   final List<Widget>? actions;
   final List<String> tabs;
   final TabController? tabController;
@@ -32,21 +33,18 @@ class TabbedAppBar extends StatefulWidget implements PreferredSizeWidget {
 }
 
 class TabbedAppBarState extends State<TabbedAppBar> {
-  
-
   @override
   Widget build(BuildContext context) {
     final tabsProvider = Provider.of<TabsProvider>(context);
     final tabs = tabsProvider.tabs;
 
     return AppBar(
-      leading: widget.showLogo ? AppBarUtils.buildLogo(logoAssetPath: widget.logoAssetPath) : null,
-      backgroundColor: widget.backgroundColor ?? Colors.white,
+      leading: widget.showLogo
+          ? AppBarUtils.buildLogo(logoAssetPath: widget.logoAssetPath)
+          : null,
+      backgroundColor: AppBarConstants.defaultBackgroundColor,
       elevation: 0,
-      bottom: CustomTabBar(
-        tabs: tabs,
-        controller: widget.tabController!,
-      ),
+      bottom: CustomTabBar(tabs: tabs, controller: widget.tabController!),
       actions: widget.actions,
     );
   }
