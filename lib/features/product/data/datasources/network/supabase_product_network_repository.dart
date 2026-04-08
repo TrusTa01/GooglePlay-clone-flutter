@@ -1,117 +1,69 @@
-import 'package:google_play/features/product/data/models/network/product_dto.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:google_play/core/data/product/product_network_views_enum.dart';
-import 'package:google_play/core/domain/result_pattern/product_failure.dart';
-import 'package:google_play/core/domain/result_pattern/product_result.dart';
+import 'package:google_play/core/data/network_schema_names_enum.dart';
+import 'package:google_play/core/domain/result_pattern/failure.dart';
+import 'package:google_play/core/domain/result_pattern/result.dart';
 import 'package:google_play/features/product/data/datasources/network/i_product_network_repository.dart';
+import 'package:google_play/features/product/data/datasources/network/product_network_views_names_enum.dart';
 import 'package:google_play/features/product/data/datasources/network/supabase_product_network_datasource.dart';
+import 'package:google_play/features/product/data/models/network/product_dto.dart';
 
 class SupabaseProductRepository implements IProductNetworkRepository {
-  final SupabaseProductNetworkDatasource _network;
+  final SupabaseProductNetworkDatasource _datasource;
 
-  SupabaseProductRepository({required SupabaseProductNetworkDatasource network})
-    : _network = network;
+  const SupabaseProductRepository({
+    required SupabaseProductNetworkDatasource datasource,
+  }) : _datasource = datasource;
 
   static const ({String column, bool ascending}) _releaseDateDesc = (
     column: 'release_date',
     ascending: false,
   );
 
-  Future<ProductResult<List<ProductDto>>>
-  _getProductsGeneric<TDto extends ProductDto>({
-    required int page,
-    int pageSize = 20,
-    required ProductNetworkViews view,
-    required TDto Function(Map<String, dynamic>) fromJson,
-  }) async {
-    try {
-      final dtos = await _network.getProducts(
-        view: view,
-        order: _releaseDateDesc,
-        page: page,
-        pageSize: pageSize,
-        fromJson: fromJson,
-      );
-      return ProductOk(dtos);
-    } on PostgrestException catch (e) {
-      return ProductErr(ProductNetworkFailure(e.message, cause: e));
-    } catch (e, st) {
-      return ProductErr(ProductUnknownFailure(e, st));
-    }
-  }
-
   @override
-  Future<ProductResult<List<ProductDto>>> getProducts({
+  Future<Result<List<ProductDto>>> getProducts({
     required String type,
     required int page,
     int pageSize = 20,
-  }) async {
-    return switch (type) {
-      'game' => _getProductsGeneric(
-        view: ProductNetworkViews.games,
-        page: page,
-        pageSize: pageSize,
-        fromJson: GameDto.fromJson,
-      ),
-      'app' => _getProductsGeneric(
-        view: ProductNetworkViews.apps,
-        page: page,
-        pageSize: pageSize,
-        fromJson: AppDto.fromJson,
-      ),
-      'book' => _getProductsGeneric(
-        view: ProductNetworkViews.books,
-        page: page,
-        pageSize: pageSize,
-        fromJson: BookDto.fromJson,
-      ),
-      _ => const ProductErr(ProductNetworkFailure('Unsupported product type')),
-    };
+  }) {
+    final view = NetworkProductViewsNames.getViewName(type);
+    final schemaName = SchemaNamesEnum.views;
+
+    if (view == null) {
+      return Result.asFuture(
+        Result.failure(failure: UnsupportedFailure(type: type)),
+      );
+    }
+
+    return _datasource.getProducts(
+      view: view,
+      schemaName: schemaName,
+      order: _releaseDateDesc,
+      page: page,
+      pageSize: pageSize,
+    );
   }
 
   @override
-  Future<ProductResult<ProductDto?>> getProductById({
+  Future<Result<ProductDto?>> getProductById({
     required String id,
     String? type,
-  }) async {
-    try {
-      if (type != null) {
-        return ProductOk(await _getByType(type: type, id: id));
-      }
-
-      for (final t in const ['game', 'app', 'book']) {
-        final dto = await _getByType(type: t, id: id);
-        if (dto != null) return ProductOk(dto);
-      }
-      return const ProductOk(null);
-    } on PostgrestException catch (e) {
-      return ProductErr(ProductNetworkFailure(e.message, cause: e));
-    } catch (e, st) {
-      return ProductErr(ProductUnknownFailure(e, st));
+  }) {
+    if (type == null) {
+      return Result.asFuture(const Result.success(data: null));
     }
-  }
 
-  Future<ProductDto?> _getByType({
-    required String type,
-    required String id,
-  }) async {
-    return switch (type) {
-      'game' => _network.getProductById(
-        view: ProductNetworkViews.games,
-        id: id,
-        fromJson: GameDto.fromJson,
-      ),
-      'app' => _network.getProductById(
-        view: ProductNetworkViews.apps,
-        id: id,
-        fromJson: AppDto.fromJson,
-      ),
-      'book' => _network.getProductById(
-        view: ProductNetworkViews.books,
-        id: id,
-        fromJson: BookDto.fromJson,
-      ),
-      _ => Future.value(null),
-    };
+    final view = NetworkProductViewsNames.getViewName(type);
+    final schemaName = SchemaNamesEnum.views;
+
+    if (view == null) {
+      return Result.asFuture(
+        Result.failure(failure: UnsupportedFailure(type: type)),
+      );
+    }
+
+    return _datasource.getProductById(
+      view: view,
+      schemaName: schemaName,
+      id: id,
+    );
   }
 }
