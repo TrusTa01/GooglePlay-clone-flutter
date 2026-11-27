@@ -10,6 +10,7 @@
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com)
 [![Drift](https://img.shields.io/badge/Drift-SQLite-003B57?logo=sqlite&logoColor=white)](https://drift.simonbinder.eu)
 [![Tests](https://img.shields.io/badge/tests-124-success)](#testing)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Android · Web · Windows · macOS · Linux
 
@@ -26,6 +27,10 @@ Android · Web · Windows · macOS · Linux
 
 > [!NOTE]
 > **The project is stopped.** It grew into a huge project, and I stopped active development on purpose: not because I got stuck, but because it outgrew what one person can carry. See [what I learned](#what-i-learned) and [why it stopped](#why-the-project-stopped).
+
+## Demo
+
+<!-- VIDEO: replace this line with the promo video (drag promo.en.mp4 here in the GitHub editor) -->
 
 <details>
 <summary><b>More screenshots</b></summary>
@@ -48,8 +53,8 @@ Android · Web · Windows · macOS · Linux
 | | |
 |---|---|
 | **~18,500** lines of hand-written Dart in **314** files (generated code excluded) | **14** feature modules |
-| **124** unit, widget and contract tests in **51** files | **18** local SQLite tables + an FTS5 index |
-| **122** UI strings in English and Russian, plus product content in both languages | **286** commits since December 2025 |
+| **124** unit and widget tests in **51** files | **18** local SQLite tables + an FTS5 index |
+| **122** UI strings in English and Russian, plus product content in both languages | **286** commits |
 
 ## Features
 
@@ -146,8 +151,8 @@ sequenceDiagram
 - **Errors as values.** Data sources return a sealed `Result`/`Failure` type instead of throwing, so every caller handles network and parsing failures explicitly.
 - **Typed navigation.** `go_router` + `go_router_builder` generate typed routes with typed parameters. A `StatefulShellRoute` keeps a separate stack for each bottom tab: Games, Apps, Search and Books.
 - **Controlled startup.** `AppStartupGate` is a small state machine (loading → failed with retry → ready). Bootstrap fails fast if `.env` is missing required keys, and the user gets a localized error screen instead of a half-initialized app.
-- **Localized content with fallback.** Product strings come from a `product_translations` table and resolve in the order current locale → English → legacy JSON map, so a missing translation never shows up as an empty field.
-- **Observability.** `FeatureTalker` writes structured logs per feature and layer. Talker also logs Riverpod provider events, Flutter and platform errors, and every Supabase HTTP request through a wrapped client. The mapper logs products it had to drop because of incomplete data, instead of losing them silently.
+- **Localized content with fallback.** Product strings arrive as per-language maps and resolve in the order current locale → English → first available language, so a missing translation never shows up as an empty field.
+- **Observability.** `FeatureTalker` writes structured logs per feature and layer. Talker also logs Riverpod provider events, Flutter and platform errors, and every Supabase HTTP request through a wrapped client.
 - **Code generation everywhere:** `riverpod_generator`, `freezed`, `json_serializable`, `drift_dev`, `go_router_builder` and `gen-l10n`.
 
 ## Server-driven UI
@@ -186,7 +191,7 @@ flowchart LR
 
 ### A section is a row of data
 
-A real row from `sections_full_view`, slightly trimmed. It's the "Work" block on the Apps screenshot, and the same row is a fixture in the DTO tests:
+A real row from `sections_full_view`, slightly trimmed. It's the "Work" block on the Apps screenshot:
 
 ```json
 {
@@ -236,7 +241,6 @@ Supabase hosts the data. The app only reads it.
 - **Ratings** (`rating_avg`, `reviews_count`) are kept up to date by a database trigger on `reviews`.
 - **Storage** buckets hold icons, screenshots, book covers and banner images.
 - **Auth** with Google as the identity provider.
-- **SQL in the repo.** View changes live in [`supabase/migrations/`](supabase/migrations/), and the previous definitions are saved in [`supabase/backup/`](supabase/backup/) for rollback.
 
 ## Mock data pipeline
 
@@ -258,33 +262,19 @@ dart run tools/upload_data.dart                # 3. bulk-upload everything to Su
 124 tests in 51 files, written with `flutter_test` and `mocktail`:
 
 - **Repositories:** cache-first behaviour per freshness status, backoff, sync failure recording.
-- **Data sources and mappers:** DTO ↔ entity ↔ local row, translation resolution with fallbacks.
+- **Data sources and mappers:** DTO ↔ entity ↔ local row, banner and UI mappers.
 - **Use cases:** section resolution, filtering and sorting.
-- **Widgets:** banners and section rendering.
-- **Contract test.** Snapshots of real rows from `games_full_view`, `apps_full_view` and `books_full_view` (in `test/fixtures/live/`) are parsed into DTOs. If the backend schema drifts away from the client, this test fails before the app does.
+- **Widgets:** section rendering.
 
 ```bash
 flutter test
 ```
 
-## Project history
-
-| When | Milestone |
-|---|---|
-| Nov 2025 | The idea: a training project with a fake API. A `Product` interface with Game, App and Book, reusable app bars, first real use of git |
-| Dec 2025 | Four bottom tabs with nested `Navigator`s that keep their state; a custom tab bar after losing the fight with the stock `TabBar` |
-| Jan 2026 | Filters and modals, a mock data generator, pages configured through JSON, JSON parsing in isolates |
-| Feb 2026 | Rewrite on slivers, lazy loading per tab, desktop hover navigation; decision to move to clean architecture |
-| Mar 2026 | Clean architecture with DTO / entity / mappers; Provider → Riverpod 3 + hooks; Navigator 1.0 → go_router; localization; migration to Supabase; Google Sign-In |
-| Apr 2026 | Offline-first Drift cache with a freshness policy; server-driven tabs and sections; startup gate; Talker logging; first tests |
-| May 2026 | Active development stopped |
-| Jun 2026 | A short recovery pass: rebuilt Supabase views, translation resolver, contract tests |
-
 ## What I learned
 
 ### Where I started
 
-In November 2025 I had about a month of Flutter behind me and two small apps: contacts and weather. State lived in `setState`, navigation was Navigator 1.0, models parsed JSON in their own constructors, and I had never used git on a real project.
+When I started, I had about a month of Flutter behind me and two small apps: contacts and weather. State lived in `setState`, navigation was Navigator 1.0, models parsed JSON in their own constructors, and I had never used git on a real project.
 
 ### Where I ended up
 
@@ -299,21 +289,21 @@ In November 2025 I had about a month of Flutter behind me and two small apps: co
 | Localization | ARB + `gen-l10n`, locale-aware price formatting, localized backend data with fallbacks |
 | Performance | Slivers and lazy builders, per-tab lazy loading, isolates for large JSON, `RepaintBoundary`, `PageStorageKey` |
 | Debugging | Talker: an in-app log screen in debug builds, plus provider, HTTP and route logs |
-| Testing | Unit tests with `mocktail` for mappers, repositories and use cases; contract tests against real payloads |
+| Testing | Unit tests with `mocktail` for mappers, repositories and use cases; widget tests for section rendering |
 | Git | Branches, pull requests, conflicts, `stash`, `reset` and `revert` on a live project |
 
 ### What changed in how I work
 
-- **Layers, not screens.** In November the question was "how do I build this screen". By March it was "where does the data come from, who transforms it, and who must not know about whom".
+- **Layers, not screens.** At first the question was "how do I build this screen". Later it became "where does the data come from, who transforms it, and who must not know about whom".
 - **Generalize after duplication, not before.** A universal app bar with an enum of four types and a universal action row both turned into code I couldn't follow myself. Now I write the simple version twice and abstract once the duplication is real.
-- **Change tools for a concrete problem.** Part of the move to Riverpod was "nobody uses Provider in 2026". That isn't a reason. A problem the current tool can't solve is.
+- **Change tools for a concrete problem.** Part of the move to Riverpod was "nobody uses Provider anymore". That isn't a reason. A problem the current tool can't solve is.
 - **Keep the app running after every step.** The clean architecture rewrite touched the whole data and domain layers at once, and the app didn't launch for two months. Now I split every large change so the app runs after each step.
 - **Draw the MVP line before starting**, and don't learn more than one big new topic at a time. Each topic was manageable on its own; eight at once weren't.
 - **Mix invisible work with visible features.** Months of architecture work changed nothing on screen. That's demotivating, and it leaves nothing to show.
 
 ## Why the project stopped
 
-I didn't stop because I couldn't finish it. By May 2026 I knew what was broken and how to fix it: cover the data and domain layers with tests and logging, then reconnect them to the UI from the bottom up. I had already started doing that. I stopped for three reasons:
+I didn't stop because I couldn't finish it. By the time I stopped, I knew what was broken and how to fix it: cover the data and domain layers with tests and logging, then reconnect them to the UI from the bottom up. I had already started doing that. I stopped for three reasons:
 
 1. **Scope.** The project grew to about 400 files. That stack suits a team; for one person on a pet project it was too heavy to maintain, even after the repairs.
 2. **Return on time.** Finishing would have taken another two or three months. In that time I could build new projects from scratch with everything I'd learned, and they would work.
@@ -367,8 +357,7 @@ lib/
     ├── reviews/          # reviews (not started)
     └── auth/             # Google Sign-In
 tools/                    # mock data generators and Supabase uploader
-supabase/                 # SQL migrations for views and their backups
-test/                     # unit, widget and contract tests, live fixtures
+test/                     # unit and widget tests
 ```
 
 ## What's left unfinished
@@ -377,6 +366,10 @@ test/                     # unit, widget and contract tests, live fixtures
 - [ ] Live pagination on "See all", top charts and category pages
 - [ ] Search screen UI on top of the FTS5 index
 - [ ] Reviews screens
+
+## License
+
+The source code is released under the [MIT License](LICENSE). The license covers the code only: product names, icons, screenshots and other media in the mock catalog belong to their owners and are not licensed for reuse.
 
 ---
 
