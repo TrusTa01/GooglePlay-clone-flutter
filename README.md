@@ -14,7 +14,7 @@
 
 Android · Web · Windows · macOS · Linux
 
-**English** · [Русский](README.ru.md)
+<img src="https://raw.githubusercontent.com/TrusTa01/TrusTa01/main/assets/lang/seg-en-on.svg" alt="English"><a href="README.ru.md"><img src="https://raw.githubusercontent.com/TrusTa01/TrusTa01/main/assets/lang/seg-ru-off.svg" alt="Русский"></a>
 
 </div>
 
