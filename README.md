@@ -30,7 +30,7 @@ Android · Web · Windows · macOS · Linux
 
 ## Demo
 
-<!-- VIDEO: replace this line with the promo video (drag promo.en.mp4 here in the GitHub editor) -->
+https://github.com/user-attachments/assets/9decb249-7191-478d-a747-ff0b7b1f977d
 
 <details>
 <summary><b>More screenshots</b></summary>
