@@ -30,7 +30,7 @@ Android · Web · Windows · macOS · Linux
 
 ## Демо
 
-<!-- VIDEO: замените эту строку промо-роликом (перетащите promo.ru.mp4 сюда в редакторе GitHub) -->
+https://github.com/user-attachments/assets/79ee3f35-72fb-49c7-bf1a-fec94d672541
 
 <details>
 <summary><b>Больше скриншотов</b></summary>
