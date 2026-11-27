@@ -16,7 +16,15 @@ Android · Web · Windows · macOS · Linux
 
 **English** · [Русский](README.ru.md)
 
-<br/>
+</div>
+
+## Demo
+
+https://github.com/user-attachments/assets/9decb249-7191-478d-a747-ff0b7b1f977d
+
+## Screenshots
+
+<div align="center">
 
 <img src="project_screenshots/games-home.jpg" width="200" alt="Games storefront"/>
 <img src="project_screenshots/product-header.jpg" width="200" alt="Product page"/>
@@ -24,13 +32,6 @@ Android · Web · Windows · macOS · Linux
 <img src="project_screenshots/books-home.jpg" width="200" alt="Books storefront"/>
 
 </div>
-
-> [!NOTE]
-> **The project is stopped.** It grew into a huge project, and I stopped active development on purpose: not because I got stuck, but because it outgrew what one person can carry. See [what I learned](#what-i-learned) and [why it stopped](#why-the-project-stopped).
-
-## Demo
-
-https://github.com/user-attachments/assets/9decb249-7191-478d-a747-ff0b7b1f977d
 
 <details>
 <summary><b>More screenshots</b></summary>
@@ -47,6 +48,9 @@ https://github.com/user-attachments/assets/9decb249-7191-478d-a747-ff0b7b1f977d
 | Description, tags, similar apps | Age rating, ads, app info | Category grid | Books "See all" |
 
 </details>
+
+> [!NOTE]
+> **The project is stopped.** It grew into a huge project, and I stopped active development on purpose: not because I got stuck, but because it outgrew what one person can carry. See [what I learned](#what-i-learned) and [why it stopped](#why-the-project-stopped).
 
 ## At a glance
 

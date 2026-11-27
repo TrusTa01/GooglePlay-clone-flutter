@@ -16,7 +16,15 @@ Android · Web · Windows · macOS · Linux
 
 [English](README.md) · **Русский**
 
-<br/>
+</div>
+
+## Демо
+
+https://github.com/user-attachments/assets/79ee3f35-72fb-49c7-bf1a-fec94d672541
+
+## Скриншоты
+
+<div align="center">
 
 <img src="project_screenshots/games-home.jpg" width="200" alt="Витрина игр"/>
 <img src="project_screenshots/product-header.jpg" width="200" alt="Страница продукта"/>
@@ -24,13 +32,6 @@ Android · Web · Windows · macOS · Linux
 <img src="project_screenshots/books-home.jpg" width="200" alt="Витрина книг"/>
 
 </div>
-
-> [!NOTE]
-> **Проект остановлен.** Гигантский проект, активная разработка сознательно прекращена: не потому, что упёрся в тупик, а потому, что проект перерос то, что может тянуть один человек. Подробнее — [чему я научился](#чему-я-научился) и [почему проект остановлен](#почему-проект-остановлен).
-
-## Демо
-
-https://github.com/user-attachments/assets/79ee3f35-72fb-49c7-bf1a-fec94d672541
 
 <details>
 <summary><b>Больше скриншотов</b></summary>
@@ -47,6 +48,9 @@ https://github.com/user-attachments/assets/79ee3f35-72fb-49c7-bf1a-fec94d672541
 | Описание, теги, похожие | Возраст, реклама, о приложении | Сетка категории | «Ещё» для книг |
 
 </details>
+
+> [!NOTE]
+> **Проект остановлен.** Гигантский проект, активная разработка сознательно прекращена: не потому, что упёрся в тупик, а потому, что проект перерос то, что может тянуть один человек. Подробнее — [чему я научился](#чему-я-научился) и [почему проект остановлен](#почему-проект-остановлен).
 
 ## Коротко в цифрах
 
