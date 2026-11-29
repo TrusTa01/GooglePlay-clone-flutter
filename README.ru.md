@@ -20,7 +20,7 @@ Android · Web · Windows · macOS · Linux
 
 ## Демо
 
-https://github.com/user-attachments/assets/79ee3f35-72fb-49c7-bf1a-fec94d672541
+https://github.com/user-attachments/assets/d0b2272e-ae37-4de2-a2a4-e305c9eb70b1
 
 ## Скриншоты
 
