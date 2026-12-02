@@ -26,10 +26,10 @@ https://github.com/user-attachments/assets/0af85ea9-6950-4cdd-83b5-70c7029397ce
 
 <div align="center">
 
-<img src="project_screenshots/games-home.jpg" width="200" alt="Games storefront"/>
-<img src="project_screenshots/product-header.jpg" width="200" alt="Product page"/>
-<img src="project_screenshots/games-kids.jpg" width="200" alt="Kids section"/>
-<img src="project_screenshots/books-home.jpg" width="200" alt="Books storefront"/>
+<img src="project_screenshots/en/games-home.jpg" width="200" alt="Games storefront"/>
+<img src="project_screenshots/en/product-header.jpg" width="200" alt="Product page"/>
+<img src="project_screenshots/en/games-kids.jpg" width="200" alt="Kids section"/>
+<img src="project_screenshots/en/books-home.jpg" width="200" alt="Books storefront"/>
 
 </div>
 
@@ -39,12 +39,12 @@ https://github.com/user-attachments/assets/0af85ea9-6950-4cdd-83b5-70c7029397ce
 
 | Storefronts | | | |
 |:---:|:---:|:---:|:---:|
-| <img src="project_screenshots/apps-home.jpg" width="190"/> | <img src="project_screenshots/games-top-charts.jpg" width="190"/> | <img src="project_screenshots/games-categories.jpg" width="190"/> | <img src="project_screenshots/games-section-more.jpg" width="190"/> |
+| <img src="project_screenshots/en/apps-home.jpg" width="190"/> | <img src="project_screenshots/en/games-top-charts.jpg" width="190"/> | <img src="project_screenshots/en/games-categories.jpg" width="190"/> | <img src="project_screenshots/en/games-section-more.jpg" width="190"/> |
 | Apps, recommended | Top charts with filters | Categories | "See all" with previews |
 
 | Product page | | | Lists |
 |:---:|:---:|:---:|:---:|
-| <img src="project_screenshots/product-description.jpg" width="190"/> | <img src="project_screenshots/product-about.jpg" width="190"/> | <img src="project_screenshots/apps-category.jpg" width="190"/> | <img src="project_screenshots/books-section-more.jpg" width="190"/> |
+| <img src="project_screenshots/en/product-description.jpg" width="190"/> | <img src="project_screenshots/en/product-about.jpg" width="190"/> | <img src="project_screenshots/en/apps-category.jpg" width="190"/> | <img src="project_screenshots/en/books-section-more.jpg" width="190"/> |
 | Description, tags, similar apps | Age rating, ads, app info | Category grid | Books "See all" |
 
 </details>
