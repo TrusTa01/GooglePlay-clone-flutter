@@ -2,6 +2,9 @@ version: 2
 updates:
   - package-ecosystem: "pub"
     directory: "/"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
